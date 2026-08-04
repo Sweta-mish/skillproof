@@ -41,6 +41,9 @@ public class Repository {
     @OneToMany(mappedBy = "repository", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RepositoryFile> files = new ArrayList<>();
 
+    @OneToMany(mappedBy = "repository", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<RepositorySignal> signals = new ArrayList<>();
+
     @PrePersist
     protected void onCreate() {
         this.connectedAt = LocalDateTime.now();
@@ -75,4 +78,7 @@ public class Repository {
 
     public List<RepositoryFile> getFiles() { return files; }
     public void setFiles(List<RepositoryFile> files) { this.files = files; }
+
+    public List<RepositorySignal> getSignals() { return signals; }
+    public void setSignals(List<RepositorySignal> signals) { this.signals = signals; }
 }

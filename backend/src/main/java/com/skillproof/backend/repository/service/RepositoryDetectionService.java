@@ -39,6 +39,6 @@ public class RepositoryDetectionService {
             return true;
         }
 
-        return path.endsWith(".java") && path.contains("src/main/java");
+        return path.endsWith(".java") && (path.contains("src/main/java") || path.contains("src/test/java"));
     }
 }

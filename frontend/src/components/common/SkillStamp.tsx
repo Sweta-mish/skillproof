@@ -1,4 +1,5 @@
 export type StampVariant = "critical" | "high" | "medium" | "low" | "missing"
+export type EvidenceStrength = "STRONG" | "MEDIUM" | "WEAK"
 
 const VARIANT_STYLES: Record<StampVariant, string> = {
     critical: "text-signal border-signal",
@@ -35,4 +36,21 @@ export function importanceToVariant(importance: string): StampVariant {
         default:
             return "low"
     }
+}
+
+const STRENGTH_STYLES: Record<EvidenceStrength, string> = {
+    STRONG: "text-signal border-signal bg-signal/5",
+    MEDIUM: "text-evidence border-evidence bg-evidence/5",
+    WEAK: "text-ink/40 border-ink/25 border-dashed",
+}
+
+export function EvidenceStamp({ strength }: { strength: EvidenceStrength }) {
+    return (
+        <span
+            className={`inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-md font-mono text-[10px] uppercase tracking-wider ${STRENGTH_STYLES[strength]}`}
+        >
+            <span className={`w-1.5 h-1.5 rounded-full ${strength === "WEAK" ? "bg-ink/30" : strength === "STRONG" ? "bg-signal" : "bg-evidence"}`} />
+            {strength}
+        </span>
+    )
 }

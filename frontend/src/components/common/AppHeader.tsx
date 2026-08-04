@@ -1,10 +1,13 @@
 import { useNavigate, useLocation } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
 
+
 const NAV_LINKS = [
     { label: "Dashboard", path: "/dashboard" },
     { label: "Analyze a Job", path: "/analyze" },
     { label: "Upload Resume", path: "/resume" },
+    { label: "Connect Repository", path: "/repository" },
+    { label: "Evidence Report", path: "/evidence" },
 ]
 
 export function AppHeader() {
@@ -19,7 +22,7 @@ export function AppHeader() {
 
     return (
         <header className="sticky top-0 z-20 bg-white border-b border-line">
-            <div className="max-w-5xl mx-auto px-6 flex items-center justify-between h-16">
+            <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
                 <div className="flex items-center gap-8">
                     <span
                         className="font-display font-semibold text-lg tracking-tight text-ink cursor-pointer"
@@ -34,7 +37,7 @@ export function AppHeader() {
                                 <button
                                     key={link.path}
                                     onClick={() => navigate(link.path)}
-                                    className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+                                    className={`px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors ${
                                         isActive
                                             ? "bg-signal/10 text-signal"
                                             : "text-ink/60 hover:text-ink hover:bg-ink/5"

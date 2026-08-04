@@ -8,12 +8,21 @@ import LandingPage from "./pages/LandingPage"
 import { ProtectedRoute } from "./components/common/ProtectedRoute"
 import { useAuth } from "./context/AuthContext"
 import ResumeAnalysisPage from "./pages/ResumeAnalysisPage"
+import RepositoryAnalysisPage from "./pages/RepositoryAnalysisPage"
+import NotFoundPage from "./pages/NotFoundPage"
+import { Spinner } from "./components/common/Spinner"
+import EvidenceReportPage from "./pages/EvidenceReportPage"
+
 
 function HomeRoute() {
     const { user, isLoading } = useAuth()
 
     if (isLoading) {
-        return <div>Loading...</div>
+        return (
+            <div className="min-h-screen bg-paper flex items-center justify-center">
+                <Spinner />
+            </div>
+        )
     }
 
     if (user) {
@@ -54,8 +63,26 @@ function App() {
                     </ProtectedRoute>
                 }
             />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            <Route
+                path="/repository"
+                element={
+                    <ProtectedRoute>
+                        <RepositoryAnalysisPage />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/evidence"
+                element={
+                    <ProtectedRoute>
+                        <EvidenceReportPage />
+                    </ProtectedRoute>
+                }
+            />
+            <Route path="*" element={<NotFoundPage />} />
         </Routes>
+
+
     )
 }
 

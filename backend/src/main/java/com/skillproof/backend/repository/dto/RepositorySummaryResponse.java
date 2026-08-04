@@ -13,6 +13,7 @@ public class RepositorySummaryResponse {
     private BuildTool detectedBuildTool;
     private int filesAnalyzed;
     private List<String> filePaths;
+    private List<RepositorySignalResponse> signals;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -34,4 +35,7 @@ public class RepositorySummaryResponse {
 
     public List<String> getFilePaths() { return filePaths; }
     public void setFilePaths(List<String> filePaths) { this.filePaths = filePaths; }
+
+    public List<RepositorySignalResponse> getSignals() { return signals; }
+    public void setSignals(List<RepositorySignalResponse> signals) { this.signals = signals; }
 }
